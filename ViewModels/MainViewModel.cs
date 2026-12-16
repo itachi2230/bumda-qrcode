@@ -39,6 +39,7 @@ namespace BUMDA_QR_CODE.ViewModels
             ClearCommand = new RelayCommand(_ => Clear());
             OpenFolderCommand = new RelayCommand(_ => OpenSavedFolder(), _ => !string.IsNullOrWhiteSpace(_savedFilePath));
             OpenSettingsCommand = new RelayCommand(_ => OpenSettings());
+            CopierCommand = new RelayCommand(_ => CopyQrToClipboard(), _ => QrPreviewSource != null);
 
             Nom = string.Empty;
             Prenom = string.Empty;
@@ -113,6 +114,23 @@ namespace BUMDA_QR_CODE.ViewModels
         public ICommand ClearCommand { get; }
         public ICommand OpenFolderCommand { get; }
         public ICommand OpenSettingsCommand { get; }
+        public ICommand CopierCommand { get; }
+
+        private void CopyQrToClipboard()
+        {
+            if (QrPreviewSource is System.Windows.Media.Imaging.BitmapSource bitmapSource)
+            {
+                try
+                {
+                    System.Windows.Clipboard.SetImage(bitmapSource);
+                    ShowStatus("QR code copié dans le presse-papiers (Ctrl+V dans Photoshop)", success: true);
+                }
+                catch (Exception ex)
+                {
+                    ShowStatus("Erreur copie presse-papiers : " + ex.Message, success: false);
+                }
+            }
+        }
         private void GeneratePreview()
         {
             try

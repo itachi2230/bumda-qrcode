@@ -257,6 +257,7 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
                         <TextBlock Grid.Row="0"
@@ -281,8 +282,18 @@
                                    SnapsToDevicePixels="True" />
                         </Border>
 
+                        <!-- BOUTON COPIER PRESSE-PAPIERS -->
+                        <Button Grid.Row="2"
+                                Content="📋  Copier l'image"
+                                Style="{StaticResource SecondaryActionButton}"
+                                Command="{Binding CopierCommand}"
+                                Padding="14,10"
+                                FontSize="14"
+                                HorizontalAlignment="Center"
+                                Margin="0,8,0,0" />
+
                         <!-- CONFIRMATION D'ENREGISTREMENT -->
-                        <Border Grid.Row="2"
+                        <Border Grid.Row="3"
                                 Background="{StaticResource SuccessBg}"
                                 BorderBrush="{StaticResource SuccessBorder}"
                                 BorderThickness="1.5"
@@ -312,7 +323,7 @@
                         </Border>
 
                         <!-- BOUTONS PRINCIPAUX -->
-                        <Grid Grid.Row="3" Margin="0,12,0,0">
+                        <Grid Grid.Row="4" Margin="0,12,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="12" />
