@@ -1,0 +1,263 @@
+<Window x:Class="BUMDA_QR_CODE.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BUMDA_QR_CODE.ViewModels"
+        mc:Ignorable="d"
+        Title="Paramètres - BUMDA QR CODE"
+        Width="640" Height="560"
+        MinWidth="580" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#EEF2F6"
+        FontFamily="Segoe UI" Icon="pack://siteoforigin:,,,/logo.ico">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="CardBg" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="SoftSurface" Color="#F8FAFC" />
+        <SolidColorBrush x:Key="InkPrimary" Color="#0F172A" />
+        <SolidColorBrush x:Key="InkSecondary" Color="#334155" />
+        <SolidColorBrush x:Key="InkMuted" Color="#64748B" />
+        <SolidColorBrush x:Key="LineSubtle" Color="#CBD5E1" />
+        <SolidColorBrush x:Key="LineFocus" Color="#0F766E" />
+        <SolidColorBrush x:Key="BrandPrimary" Color="#0F766E" />
+        <SolidColorBrush x:Key="BrandPrimaryHover" Color="#115E59" />
+        <SolidColorBrush x:Key="BrandPrimaryPressed" Color="#134E4A" />
+
+        <Style x:Key="SettingLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource InkPrimary}" />
+        </Style>
+
+        <Style x:Key="SettingHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource InkMuted}" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+        </Style>
+
+        <Style x:Key="SettingValueBadge" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="Foreground" Value="{StaticResource BrandPrimary}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="12,0,0,0" />
+        </Style>
+
+        <Style x:Key="PathBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="Background" Value="{StaticResource SoftSurface}" />
+            <Setter Property="Foreground" Value="{StaticResource InkPrimary}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineSubtle}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Disabled"
+                                          VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SettingComboBox" TargetType="ComboBox">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource InkPrimary}" />
+            <Setter Property="Background" Value="{StaticResource SoftSurface}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineSubtle}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="0,6,0,14" />
+        </Style>
+
+        <Style x:Key="SaveButton" TargetType="Button">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{StaticResource BrandPrimary}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BrandPrimaryHover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource BrandPrimaryPressed}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource InkPrimary}" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="#FFFFFF"
+                                BorderBrush="{StaticResource LineSubtle}"
+                                BorderThickness="2"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#64748B" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- TITRE COMPACT -->
+        <Border Grid.Row="0"
+                Background="{StaticResource CardBg}"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="18,12"
+                Margin="0,0,0,12">
+            <TextBlock Text="⚙  Paramètres"
+                       FontSize="20"
+                       FontWeight="ExtraBold"
+                       Foreground="{StaticResource InkPrimary}" />
+        </Border>
+
+        <!-- CORPS DES PARAMÈTRES -->
+        <Border Grid.Row="1"
+                Background="{StaticResource CardBg}"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="18">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                <StackPanel x:Name="ContentPanel">
+
+                    <!-- DOSSIER DE DESTINATION -->
+                    <TextBlock Text="Dossier de destination des QR codes" Style="{StaticResource SettingLabel}" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding OutputFolder, UpdateSourceTrigger=PropertyChanged}"
+                                 IsReadOnly="True"
+                                 Style="{StaticResource PathBox}" />
+
+                        <Button Grid.Column="2"
+                                Content="Choisir…"
+                                Style="{StaticResource SecondaryBtn}"
+                                Padding="14,9"
+                                Command="{Binding BrowseCommand}" />
+                    </Grid>
+
+                    <!-- NOMMAGE + DOUBLONS SUR DEUX COLONNES POUR RESTER COMPACT -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="14" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Nom du fichier image" Style="{StaticResource SettingLabel}" />
+                            <ComboBox ItemsSource="{Binding FileNamePatterns}"
+                                      SelectedIndex="{Binding SelectedPatternIndex}"
+                                      Style="{StaticResource SettingComboBox}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Fichier déjà existant" Style="{StaticResource SettingLabel}" />
+                            <ComboBox ItemsSource="{Binding DuplicateOptions}"
+                                      SelectedIndex="{Binding SelectedDuplicateIndex}"
+                                      Style="{StaticResource SettingComboBox}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- TAILLE DES MODULES -->
+                    <Grid Margin="0,2,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Taille des modules (qualité PNG)" Style="{StaticResource SettingLabel}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding ModuleSize, StringFormat={}{0} px}" Style="{StaticResource SettingValueBadge}" />
+                    </Grid>
+                    <Slider Value="{Binding ModuleSize, Mode=TwoWay}"
+                            Minimum="1" Maximum="50" TickFrequency="1"
+                            IsSnapToTickEnabled="True" />
+                    <TextBlock Text="Recommandé : 20 px pour une impression nette du badge" Style="{StaticResource SettingHint}" Margin="0,4,0,14" />
+
+                    <!-- MARGE BLANCHE -->
+                    <Grid Margin="0,2,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Marge blanche autour du QR" Style="{StaticResource SettingLabel}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding QuietZone, StringFormat={}{0} mod.}" Style="{StaticResource SettingValueBadge}" />
+                    </Grid>
+                    <Slider Value="{Binding QuietZone, Mode=TwoWay}"
+                            Minimum="0" Maximum="10" TickFrequency="1"
+                            IsSnapToTickEnabled="True" />
+                    <TextBlock Text="Recommandé : 4 modules pour faciliter le scan" Style="{StaticResource SettingHint}" />
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- BARRE D'ACTIONS EN BAS -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Réinitialiser"
+                    Style="{StaticResource SecondaryBtn}"
+                    Margin="0,0,10,0"
+                    Command="{Binding ResetCommand}" />
+            <Button Content="Enregistrer"
+                    Style="{StaticResource SaveButton}"
+                    Command="{Binding SaveCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

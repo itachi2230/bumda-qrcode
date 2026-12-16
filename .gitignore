@@ -1,0 +1,65 @@
+# =========================================
+# BUMDA QR CODE - .gitignore
+# .NET Framework 4.7.2 WPF Application
+# =========================================
+
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+# NuGet packages
+packages/
+*.nupkg
+
+# NuGet restore settings
+NuGet.Config
+NuGet.targets
+
+# Compiled output
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.idb
+*.debug
+*.log
+
+# Installer output
+*.msi
+*.exe
+*.setup
+
+# Test output
+TestResults/
+*.trx
+
+# OS generated files
+Thumbs.db
+Thumbs.db:eh
+desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Local app settings
+appsettings.*.json
+
+# Publish output
+publish/
+PublishProfiles/
+
+# =========================================
